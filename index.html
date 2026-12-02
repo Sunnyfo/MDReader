@@ -63,23 +63,23 @@
       <span class="badge">macOS 13.0+</span>
       <span class="badge">Apple Silicon + Intel 通用</span>
       <span class="badge">Windows 10 / 11</span>
-      <span class="badge">v1.1 · 离线可用</span>
+      <span class="badge">v1.2 · 多开并排 · 离线可用</span>
     </div>
     <div class="cta">
-      <a class="btn" href="https://github.com/Sunnyfo/MDReader/releases/download/v1.0/MDReader.dmg" download>
+      <a class="btn" href="https://github.com/Sunnyfo/MDReader/releases/download/v1.2.0/MDReader.dmg" download>
         ⬇ 下载 macOS 版
-        <small>v1.0 · DMG · 通用二进制</small>
+        <small>v1.2 · DMG · 多窗口并排</small>
       </a>
-      <a class="btn" href="https://github.com/Sunnyfo/MDReader/releases/download/v1.1.0-win/MDReader-Windows.zip" download>
+      <a class="btn" href="https://github.com/Sunnyfo/MDReader/releases/download/v1.2.0/MDReader-Windows.zip" download>
         ⬇ 下载 Windows 版
-        <small>v1.1 · ZIP · 免安装</small>
+        <small>v1.2 · ZIP · 多标签并排</small>
       </a>
       <div class="note">macOS：打开 <code>MDReader.dmg</code> 拖入「应用程序」。Windows：解压后运行 <code>install.bat</code>（管理员）或 <code>associate.bat</code> 一键关联 .md。</div>
     </div>
   </header>
 
   <section class="grid">
-    <div class="card"><div class="ic">📂</div><h3>双击即开</h3><p>关联 .md / .markdown / .mdown / .mkd，设为默认程序，点击文件直接阅读。</p></div>
+    <div class="card"><div class="ic">📂</div><h3>双击即开 · 多窗口</h3><p>关联 .md 等格式后点击即读；每开一个文件新建一个窗口，多个文档并排查看、互不覆盖。</p></div>
     <div class="card"><div class="ic">🈶</div><h3>全中文界面</h3><p>菜单与右键菜单均已中文化，原生 macOS 体验。</p></div>
     <div class="card"><div class="ic">⚡</div><h3>离线渲染</h3><p>marked.js 已内联进页面，零外部依赖，断网也能秒开。</p></div>
     <div class="card"><div class="ic">🔍</div><h3>目录 + 搜索</h3><p>侧边目录导航，⌘/Ctrl+K 全文搜索，深色 / 浅色主题一键切换。</p></div>
@@ -100,6 +100,7 @@
     <h2>Windows 版说明</h2>
     <ol>
       <li>Windows 版用「 PowerShell 本地服务 + 系统默认浏览器 」实现，<b>无需安装、无需联网下载任何组件</b>，解压即用。</li>
+      <li><b>v1.2 新增多标签并排</b>：每双击一个 <code>.md</code> 就新开一个浏览器标签，多个文件可同时打开、互不覆盖。</li>
       <li>首次右键 <code style="background:var(--bg2);padding:1px 7px;border-radius:6px;color:var(--mark)">install.bat</code> → 以管理员身份运行，即可把 <code>.md</code> 关联成本程序。</li>
       <li>想要<b>内嵌窗口、不弹浏览器</b>的真正编译型 <code>.exe</code>（基于 Edge WebView2）？详见压缩包内 <code>neutralino-src/</code> 与 <code>README-Windows.md</code> 的进阶教程（需在可访问 GitHub 的机器上编译）。</li>
     </ol>
