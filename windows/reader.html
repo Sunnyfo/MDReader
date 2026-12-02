@@ -97,7 +97,7 @@
       <span class="nav" id="nextM">↓</span>
     </div>
     <button class="btn icon" id="themeBtn" title="切换主题">🌗</button>
-    <button class="btn icon" id="exitBtn" title="退出程序">✕</button>
+    <button class="btn icon" id="exitBtn" title="关闭本页">✕</button>
     <button class="btn icon" id="sideBtn" title="折叠目录">☰</button>
     <input type="file" id="fileInput" accept=".md,.markdown,.txt" style="display:none">
   </div>
@@ -332,14 +332,24 @@ window.exitApp=function(){
   if(window.Neutralino){ try{ Neutralino.app.exit(); }catch(e){} return; }
   fetch('/api/exit').catch(function(){});
 };
+window.closeTab=function(){
+  if(window.Neutralino){ window.exitApp(); return; }
+  window.close();
+  // 浏览器通常禁止脚本关闭非脚本打开的标签，兜底跳到空白页
+  setTimeout(function(){ try{ location.replace('about:blank'); }catch(e){} }, 200);
+};
 (function(){
   var exitBtn=document.getElementById('exitBtn');
-  if(exitBtn) exitBtn.onclick=function(){ if(confirm('退出 MD Reader？')) window.exitApp(); };
+  if(exitBtn) exitBtn.onclick=function(){ window.closeTab(); };
   if(window.Neutralino){ return; }
-  if(location.search.indexOf('file=1')>=0){
-    fetch('/api/content').then(function(r){return r.json();}).then(function(d){
-      window.__mdLoad([d.text||'', d.name||'', d.path||'']);
-    }).catch(function(e){ console.error(e); });
+  // 从 URL 解析本标签对应的文件 token
+  var id=(location.pathname.match(/\/doc\/([a-zA-Z0-9]+)/)||[])[1];
+  if(!id){ var mm=location.search.match(/[?&]id=([a-zA-Z0-9]+)/); if(mm) id=mm[1]; }
+  if(id){
+    fetch('/api/content?id='+encodeURIComponent(id))
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ if(d) window.__mdLoad([d.text||'', d.name||'', d.path||'']); })
+      .catch(function(e){ console.error(e); });
   }
 })();
 </script>
